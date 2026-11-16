@@ -2,8 +2,17 @@
 
 import { useEffect, useState } from "react";
 
+interface Student {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: string;
+  pronouns: string | null;
+}
+
 const StudentsPage = () => {
-  const [students, setStudents] = useState([]);
+  const [students, setStudents] = useState<Student[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -34,11 +43,25 @@ const StudentsPage = () => {
       {isLoading ? (
         <p>Loading...</p>
       ) : (
-        <ul>
-          {students.map((student: any) => (
-            <li key={student.id}>{student.name}</li>
-          ))}
-        </ul>
+        <>
+          <div className="student-count">
+            {students.length} total students
+          </div>
+          <div id="student-list-container">
+            <ul id="students-list">
+              <li className="student-list-header">
+                <div>
+                  <strong>Name</strong>
+                </div>
+              </li>
+              {students.map((student: Student) => (
+                <li key={student.id} className="student-list-item">
+                  {student.firstName} {student.lastName}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
       )}
     </div>
   );

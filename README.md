@@ -227,9 +227,11 @@ pnpm test:seed:staging
 Set `STAGING_SEED_TEST_DATABASE_URL` to enable that test; without it, database
 integration tests are skipped, while fixture and safety tests still run.
 
-### CSV data import
+### Excel and CSV data import
 
-Import user profiles and scheduled classes from two UTF-8 CSV files. Start with
+Import user profiles and scheduled classes from two Excel (`.xlsx` or `.xls`) or
+UTF-8 CSV files. Start with [roster.xlsx](scripts/examples/roster.xlsx) and
+[classes.xlsx](scripts/examples/classes.xlsx), or the equivalent
 [roster.csv](scripts/examples/roster.csv) and [classes.csv](scripts/examples/classes.csv).
 Copy these templates and replace their example data. Run `pnpm exec prisma generate`
 after installing dependencies, and apply existing database migrations before importing.
@@ -237,10 +239,10 @@ Back up the target database before importing; this command updates existing data
 
 ```sh
 # Validate both files without connecting to a database.
-pnpm db:import --roster ./users.csv --classes ./classes.csv --dry-run
+pnpm db:import --roster ./users.xlsx --classes ./classes.xlsx --dry-run
 
 # Load DATABASE_URL from the environment or the root .env, then import.
-pnpm db:import --roster ./users.csv --classes ./classes.csv
+pnpm db:import --roster ./users.xlsx --classes ./classes.xlsx
 
 # Supply the database URL and password explicitly.
 pnpm db:import --roster ./users.csv --classes ./classes.csv \
@@ -249,7 +251,23 @@ pnpm db:import --roster ./users.csv --classes ./classes.csv \
 
 # Run importer tests.
 pnpm test:import
+
+# Regenerate the Excel examples from the CSV templates.
+pnpm db:import:examples
 ```
+
+You can mix Excel and CSV inputs. Only the **first worksheet** of each Excel
+workbook is imported; put the headers in its first row and one record per row.
+Excel date cells and time cells are converted to `YYYY-MM-DD` and `HH:mm`,
+including workbooks using the 1904 date system. Dates cannot include a time,
+and times cannot include a date or seconds. Numeric prices, weeks, and capacities
+are read independently of display formatting (such as currency symbols).
+Text dates/times in those formats are also accepted. Format phone numbers and
+postal codes as **Text** before entering data so Excel preserves `+` and leading
+zeros; digits already lost by Excel cannot be recovered. The samples use text
+for those fields and times, and native Excel dates for the date columns.
+Formulas and cell errors are rejected: replace them with literal values before
+importing. SheetJS is pinned to its official distribution in the lockfile.
 
 `--database-url` overrides `DATABASE_URL`. The database password is selected from
 `--database-password`, then `DATABASE_PASSWORD`, then the credentials already
@@ -262,7 +280,7 @@ Command-line secrets may be visible in process listings and shell history.
 Prefer setting `DATABASE_PASSWORD` through your environment or a local, untracked
 `.env` file rather than putting a real password directly in the command.
 
-**Roster CSV**
+**Roster columns**
 
 - Required columns: `email`, `firstName`, `lastName`.
 - Optional columns: `pronouns`, `otherPronouns`, `street1`, `street2`, `city`,
@@ -275,7 +293,7 @@ Prefer setting `DATABASE_PASSWORD` through your environment or a local, untracke
   Imported profiles alone cannot sign in with a password; provision authentication
   through a separate supported account workflow.
 
-**Classes CSV**
+**Classes columns**
 
 - Required columns: `className`, `termName`, `startDate`, `endDate`, `weeks`,
   `price`, `capacity`, `daysOfTheWeek`, `startTime`, `endTime`.
@@ -297,8 +315,8 @@ Prefer setting `DATABASE_PASSWORD` through your environment or a local, untracke
   capacity), and `ClassInstance` (weekly schedule), plus users and supplied contact
   records. Existing locations are preserved.
 - **Schedules for each included class/term pair are authoritative**: unchanged
-  schedules retain their IDs; schedules absent from the CSV are removed and new
-  schedules are created. Other class/term pairs and users absent from the CSV
+  schedules retain their IDs; schedules absent from the input are removed and new
+  schedules are created. Other class/term pairs and users absent from the input
   are not deleted.
 
 Both files are validated before writing. Quoted commas, escaped quotes, multiline
@@ -308,7 +326,7 @@ headers are rejected, and blank/omitted optional values preserve existing data
 conflicting metadata, or ambiguous database matches cause an error.
 All database changes run in one serializable transaction; failures roll back the
 entire import and exit nonzero. Concurrent database changes can abort the
-transaction; rerun after resolving the conflict. Dry-run validates CSV content
+transaction; rerun after resolving the conflict. Dry-run validates file content
 only, not existing database records. Success reports processed counts, not just
 newly created records.
 

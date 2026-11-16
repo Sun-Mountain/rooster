@@ -11,6 +11,7 @@
     "db:seed:staging": "tsx scripts/seed-staging.ts",
     "test:seed:staging": "tsx --test tests/seed-staging.test.ts",
     "db:import": "tsx scripts/import-csv.ts",
+    "db:import:examples": "tsx scripts/examples/generate-xlsx-examples.ts",
     "test:import": "tsx --test tests/import-csv.test.ts",
     "lint": "eslint",
     "test:playwright": "playwright test",
@@ -36,6 +37,7 @@
     "react-dom": "19.2.0",
     "stripe": "^22.3.1",
     "winston": "^3.19.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "zod": "^4.4.3"
   },
   "devDependencies": {

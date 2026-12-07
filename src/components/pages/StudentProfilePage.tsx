@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSession } from "@/lib/auth-client";
 import { UserProps, UserInfoProps } from "@/lib/props";
-import { DoNotDisturb, SaveOutlined } from "@mui/icons-material";
+import { DoNotDisturbOnTotalSilence, SaveOutlined } from "@mui/icons-material";
 import Skeleton from '@mui/material/Skeleton';
 import StudentSummary from '@/components/content/StudentSummary';
 import StudentInfoForm from "@/components/forms/StudentInfo";
@@ -88,7 +88,7 @@ const StudentProfilePage = () => {
         <div className="button-container">
           <div>
             <Button className="w-icon danger">
-              <DoNotDisturb /> Deactivate Profile
+              <DoNotDisturbOnTotalSilence /> Deactivate Profile
             </Button>
           </div>
           <div>

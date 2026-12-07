@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useSession } from "@/lib/auth-client";
 import { UserProps, UserInfoProps } from "@/lib/props";
+import { DoNotDisturb, SaveOutlined } from "@mui/icons-material";
 import Skeleton from '@mui/material/Skeleton';
-import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 import StudentSummary from '@/components/content/StudentSummary';
 import StudentInfoForm from "@/components/forms/StudentInfo";
 import EmergencyContactForm from "@/components/forms/EmergencyContact";
@@ -86,9 +86,16 @@ const StudentProfilePage = () => {
       {isLoading ? <Skeleton variant="rounded" width="100%" height={118} /> : <StudentInfoForm userInfo={userInfo} setUserInfo={setUserInfo} />}
       {isLoading ? <Skeleton variant="rounded" width="100%" height={118} /> : <EmergencyContactForm emergencyContact={userInfo?.emergency} setUserInfo={setUserInfo} />}
         <div className="button-container">
-          <Button className="w-icon" onClick={saveChanges}>
-            <SaveOutlinedIcon /> Save Profile
-          </Button>
+          <div>
+            <Button className="w-icon danger">
+              <DoNotDisturb /> Deactivate Profile
+            </Button>
+          </div>
+          <div>
+            <Button className="w-icon" onClick={saveChanges}>
+              <SaveOutlined /> Save Profile
+            </Button>
+          </div>
         </div>
       <div className="reset-btn-container">
       {!isLoading && (

@@ -102,12 +102,12 @@ model ClassInstance {
   startTime           String
   endTime             String
   daysOfTheWeek       String[]
-  // roster             RosterItem[]
+  roster              RosterItem[]
   classTermDetails    ClassTermDetails @relation(fields: [classTermDetailsId], references: [id], onDelete: Cascade)
   createdAt           DateTime         @default(now())
   updatedAt           DateTime         @updatedAt
 
-  // @@unique([classTermDetailsId])
+  @@unique([classTermDetailsId])
   @@map("class_instance")
 }
 
@@ -140,15 +140,15 @@ model OpenPractice {
 }
 
 model RosterItem {
-  id                 String   @id @default(cuid())
-  classTermRosterId  String
-  userId             String
-  // classTermRoster    ClassTermRoster @relation(fields: [classTermRosterId], references: [id], onDelete: Cascade)
-  user               User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt          DateTime       @default(now())
-  updatedAt          DateTime       @updatedAt
+  id              String        @id @default(cuid())
+  classInstanceId String
+  userId          String
+  classInstance   ClassInstance @relation(fields: [classInstanceId], references: [id], onDelete: Cascade)
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
 
-  // @@unique([classTermRosterId, userId])
+  @@unique([classInstanceId, userId])
   @@map("roster_item")
 }
 
@@ -219,6 +219,7 @@ model User {
   cart            Cart?
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
+  profileActive   Boolean           @default(true)
   sessions        Session[]
   accounts        Account[]
 

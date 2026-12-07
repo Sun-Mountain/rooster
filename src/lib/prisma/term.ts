@@ -71,6 +71,28 @@ export const getAllTerms = async (): Promise<AllTerms[]> => {
   });
 };
 
+export const getCurrentAndFutureTerms = async (): Promise<AllTerms[]> => {
+  const today = new Date().toISOString().slice(0, 10);
+
+  return db.term.findMany({
+    where: {
+      endDate: { gte: today },
+    },
+    select: {
+      id: true,
+      name: true,
+      startDate: true,
+      endDate: true,
+      status: true,
+      weeks: true,
+    },
+    orderBy: [
+      { startDate: "asc" },
+      { createdAt: "asc" },
+    ],
+  });
+};
+
 export const getTermByNameAndDate = async (name: string, date: string): Promise<Term | null> => {
   return await db.term.findFirst({
     where: {

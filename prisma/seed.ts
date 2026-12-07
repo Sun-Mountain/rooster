@@ -185,6 +185,62 @@ async function main() {
       emailVerified: true,
     },
   });
+  await prisma.class.upsert({
+    where: { id: '1' },
+    update: {},
+    create: {
+      name: 'Aerial Sampler',
+      description: 'This class is designed for the new student who wants to give all the favorite aerial apparatuses a try. Two weeks will be devoted to each of the following apparatuses: Fabrics, Trapeze, Lyra and Sling. No experience or physical background is necessary to take this class.'
+    },
+  });
+  await prisma.class.upsert({
+    where: { id: '2' },
+    update: {},
+    create: {
+      name: 'Independent Study',
+      description: 'Independent study is a class on an apparatus of your choosing! Available options are sling, trapeze, lyra, fabric, rope and strappy loops. On the first day we will identify the goals you have for your apparatus, then develop various skills/drills to help you achieve them! This is a great way to get personalized training to master your apparatus. Each student will need to commit to a particular apparatus for the entire session.'
+    },
+  });
+  await prisma.class.upsert({
+    where: { id: '3' },
+    update: {},
+    create: {
+      name: 'Fabric Level 1',
+      description: 'In this introductory class we will explore the gateway apparatus - the aerial fabrics. Each class consists of a warm up, conditioning/strength training, vocabulary and ending with stretching. We emphasize the importance of body position, muscle usage and incorporating the mind and body together to work smarter, not harder. But be prepared to work hard! You will leave this session amazed at what your body is capable doing. No experience necessary!'
+    },
+  });
+  await prisma.class.upsert({
+    where: { id: '4' },
+    update: {},
+    create: {
+      name: 'Fabric Level 2',
+      description: 'This class is designed for students who are newly graduates of Level 1. Each class consists of a warm up, conditioning/strength training, vocabulary and ending with stretching. We emphasize the importance of body position, muscle usage and incorporating the mind and body together to work smarter, not harder. Each student will be given skills appropriate for their level!'
+    },
+  });
+  await prisma.class.upsert({
+    where: { id: '5' },
+    update: {},
+    create: {
+      name: 'Fabric Level 3',
+      description: ''
+    },
+  });
+  await prisma.class.upsert({
+    where: { id: '6' },
+    update: {},
+    create: {
+      name: 'Fabric Level 4',
+      description: 'Focus in Level 4 is Cross Back Straddle and skills that come from it as well as conditioning inversions and Piking/Puddling/Forward Rotation Theory.'
+    },
+  });
+  await prisma.class.upsert({
+    where: { id: '7' },
+    update: {},
+    create: {
+      name: 'Fabric 5/6',
+      description: 'Students who are current members of Fabrics Level 5 and 6 are eligible to take this class!'
+    },
+  });
 };
 
 main()

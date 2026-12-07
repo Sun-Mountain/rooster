@@ -5,7 +5,7 @@ import Link from "next/link";
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
 interface SessionListItemProps {
-  term: TermProps;
+  term: Pick<TermProps, "id" | "name" | "weeks" | "status" | "startDate" | "endDate">;
 } 
 
 const SessionListItem = ({ term }: SessionListItemProps) => {
@@ -30,9 +30,6 @@ const SessionListItem = ({ term }: SessionListItemProps) => {
           </div>
           <div className="list-item-dates">
             {dateFormat(term.startDate)} - {dateFormat(term.endDate)}
-          </div>
-          <div className="list-item-class-count">
-            # classes
           </div>
         </div>
       </div>

@@ -20,6 +20,11 @@ enum TermStatus {
   DRAFT
 }
 
+enum OpenPracticeRepeatType {
+  ONCE
+  WEEKLY
+}
+
 model CartItem {
   id          String   @id @default(cuid())
   cartId      String
@@ -116,6 +121,22 @@ model Location {
   classes     ClassTermDetails[]
 
   @@map("location")
+}
+
+model OpenPractice {
+  id          String                 @id @default(cuid())
+  name        String
+  description String?
+  startDate   String
+  startTime   String
+  endTime     String
+  repeatType  OpenPracticeRepeatType @default(ONCE)
+  repeatUntil String?
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@index([startDate])
+  @@map("open_practice")
 }
 
 model RosterItem {

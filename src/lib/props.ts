@@ -31,6 +31,17 @@ export interface TermProps {
   classDetails: ClassDetailProps[];
 }
 
+export interface OpenPracticeProps {
+  id: string;
+  name: string;
+  description: string | null;
+  startDate: string;
+  startTime: string;
+  endTime: string;
+  repeatType: "ONCE" | "WEEKLY";
+  repeatUntil: string | null;
+}
+
 export interface ClassInstanceProps {
   id: string;
   classTermDetailId: string;

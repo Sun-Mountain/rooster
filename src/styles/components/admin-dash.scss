@@ -71,6 +71,103 @@
   }
 }
 
+.open-practice-section {
+  margin-bottom: 30px;
+
+  h2 {
+    margin-bottom: 15px;
+  }
+}
+
+.open-practice-form {
+  background-color: $stat-box-bg;
+  border: 1px solid $stat-box-border-color;
+  border-radius: 10px;
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+  padding: 20px;
+
+  label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+
+    span {
+      color: $admin-sub-header-text-color;
+      display: inline;
+      font-size: 0.85rem;
+      font-weight: 400;
+    }
+  }
+
+  input, textarea, select {
+    background-color: $bg-color;
+    border: 1px solid $card-border-color;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font: inherit;
+    padding: 10px;
+    width: 100%;
+  }
+
+  button {
+    justify-self: start;
+    max-width: 240px;
+  }
+}
+
+.open-practice-form-row {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.open-practice-message {
+  margin: 0;
+
+  &.error {
+    color: $brown-red;
+  }
+
+  &.success {
+    color: $dark-teal;
+  }
+}
+
+.open-practice-list {
+  display: grid;
+  gap: 12px;
+
+  li {
+    align-items: flex-start;
+    background-color: $card-bg-color;
+    border: 1px solid $card-border-color;
+    border-radius: 10px;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 16px;
+  }
+
+  h3 {
+    margin-bottom: 6px;
+  }
+
+  p + p {
+    margin-top: 6px;
+  }
+}
+
+.open-practice-type {
+  background-color: $week-count-bg;
+  border-radius: 20px;
+  color: $week-count-color;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+}
+
 .dashboard-main-content {
   margin: 1.5rem 5px;
 
@@ -97,6 +194,10 @@
 }
 
 @media (min-width: $sm) {
+  .open-practice-form-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   #admin-dashboard-container {
     display: flex;
     flex-direction: row;

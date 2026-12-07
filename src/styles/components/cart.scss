@@ -58,6 +58,35 @@
   }
 }
 
+.cart-checkout-simulation {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+
+  select {
+    background-color: $bg-color;
+    border: 1px solid $card-border-color;
+    border-radius: 4px;
+    font: inherit;
+    padding: 0.5rem;
+  }
+}
+
+.cart-checkout-message,
+.cart-checkout-unavailable {
+  margin-top: 1rem;
+}
+
+.cart-checkout-message {
+  &.success {
+    color: $dark-teal;
+  }
+
+  &.failure {
+    color: $brown-red;
+  }
+}
+
 .cart-item+.cart-item {
   border-top: 1px solid $slate-gray-25;
 }

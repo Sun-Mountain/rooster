@@ -15,7 +15,7 @@ export async function isAdmin() {
     const session = await auth.api.getSession({
         headers: await headers()
     })
-    if(!session || session.user.role === "ADMIN" || session.user.role !== "SUPER") {
+    if(!session || (session.user.role !== "ADMIN" && session.user.role !== "SUPER")) {
       forbidden();
     }
 }

@@ -14,6 +14,7 @@ import { getOrCreateEmergencyContact } from "@/lib/api/userEmergencyContact";
 import { updateUser } from "@/lib/auth-client";
 
 import ResetPasswordModal from "@/components/modals/ResetPassword";
+import DeactivateProfileModal from "@/components/modals/DeactivateProfile";
 
 const StudentProfilePage = () => {
   const { data: session } = useSession();
@@ -78,8 +79,6 @@ const StudentProfilePage = () => {
     });
   }
 
-  // Testing push to main
-
   return (
     <div id="profile-page" className="user-dashboard-page-container">
       {isLoading ? <Skeleton variant="rounded" width="100%" height={118} /> : <StudentSummary user={user} />}
@@ -87,9 +86,7 @@ const StudentProfilePage = () => {
       {isLoading ? <Skeleton variant="rounded" width="100%" height={118} /> : <EmergencyContactForm emergencyContact={userInfo?.emergency} setUserInfo={setUserInfo} />}
         <div className="button-container">
           <div>
-            <Button className="w-icon danger">
-              <DoNotDisturbOnTotalSilence /> Deactivate Profile
-            </Button>
+            <DeactivateProfileModal userId={user?.id} setIsLoading={setIsLoading} />
           </div>
           <div>
             <Button className="w-icon" onClick={saveChanges}>

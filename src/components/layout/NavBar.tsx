@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useUserStore } from "@/providers/user-provider";
 import { useSession } from "@/lib/auth-client";
 import { usePathname } from "next/navigation";
 import { useWindowSize } from "@/helpers/useWindowSize";
@@ -17,6 +18,7 @@ import AdminBanner from "./AdminBanner";
 import { useCartStore } from "@/providers/cart-provider";
 
 const NavBar = () => {
+  const { setUser } = useUserStore((state) => state);
   const { items } = useCartStore((state) => state);
   const { width } = useWindowSize();
   const isMobile = width && width <= 768;
@@ -51,7 +53,6 @@ const NavBar = () => {
         setStyling("no-user");
       }
     };
-
     setNavbarStyling();
   }, [user]);
 

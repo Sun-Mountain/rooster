@@ -51,6 +51,17 @@ export const updateUserById = async (userId: string, data: Prisma.UserUpdateInpu
   });
 };
 
+export const deactivateUserById = async (userId: string): Promise<User> => {
+  return await db.user.update({
+    where: {
+      id: userId,
+    },
+    data: {
+      profileActive: false,
+    },
+  });
+};
+
 // Create a new user in the database
 export const createUser = async (data: Prisma.UserCreateInput): Promise<User> => {
   return await db.user.create({

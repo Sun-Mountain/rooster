@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
 import "@/styles/global.scss";
+import { UserStoreProvider } from "@/providers/user-provider";
 import { CartStoreProvider } from '@/providers/cart-provider';
 
 export const metadata: Metadata = {
@@ -16,19 +17,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <CartStoreProvider>
-        <body>
-          <div id="app">
-            <NavBar />
-            <main>
-              <div id="main-container" data-testid="main-content">
-                {children}
-              </div>
-            </main>
-            <Footer />
-          </div>
-        </body>
-      </CartStoreProvider>
+      <UserStoreProvider>
+        <CartStoreProvider>
+          <body>
+            <div id="app">
+              <NavBar />
+              <main>
+                <div id="main-container" data-testid="main-content">
+                  {children}
+                </div>
+              </main>
+              <Footer />
+            </div>
+          </body>
+        </CartStoreProvider>
+      </UserStoreProvider>
     </html>
   );
 }

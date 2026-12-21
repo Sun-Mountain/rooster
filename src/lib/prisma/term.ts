@@ -1,10 +1,29 @@
 import db from "@/lib/prisma";
 import { Term, Prisma, TermStatus } from "../../../generated/prisma/client";
 
+type AllTerms = Prisma.TermGetPayload<{
+  select: {
+    id: true;
+    name: true;
+    startDate: true;
+    endDate: true;
+    status: true;
+    weeks: true;
+  };
+}>;
+
 type UpdateTermWithoutStatus = Omit<Prisma.TermUpdateInput, "status">;
 
-type FetchTermsResponse = Omit<
-  Term, "createdAt" | "updatedAt" | "description" >;
+type TermsWithClassInstances = Prisma.TermGetPayload<{
+  select: {
+    id: true;
+    name: true;
+    startDate: true;
+    endDate: true;
+    status: true;
+    weeks: true;
+  };
+}>;
 
 // POST
 
@@ -34,8 +53,17 @@ export const deleteTerm = async (id: string): Promise<Term> => {
 
 // GET
 
-export const getAllTerms = async (): Promise<Term[]> => {
+export const getAllTerms = async (): Promise<AllTerms[]> => {
+
   return await db.term.findMany({
+    select: {
+      id: true,
+      name: true,
+      startDate: true,
+      endDate: true,
+      status: true,
+      weeks: true,
+    },
     orderBy: [
       { startDate: "desc" },
       { createdAt: "desc" },
@@ -102,23 +130,24 @@ export const getTermByNameAndDate = async (name: string, date: string): Promise<
   });
 };
 
-// export const getLiveTerms = async (): Promise<Omit<Term, "createdAt" | "updatedAt" | "description">[]> => {
-//   return await db.term.findMany({
-//     where: {
-//       status: "LIVE",
-//     },
-//     select: {
-//       id: true,
-//       name: true,
-//       startDate: true,
-//       endDate: true,
-//       status: true,
-//     },
-//     orderBy: [
-//       { startDate: "asc" }
-//     ],
-//   });
-// };
+export const getLiveTerms = async (): Promise<TermsWithClassInstances[]> => {
+  return await db.term.findMany({
+    where: {
+      status: "LIVE",
+    },
+    select: {
+      id: true,
+      name: true,
+      startDate: true,
+      endDate: true,
+      status: true,
+      weeks: true,
+    },
+    orderBy: [
+      { startDate: "asc" }
+    ],
+  });
+};
 
 export const getTermById = async (id: string): Promise<Term | null> => {
   return await db.term.findUnique({

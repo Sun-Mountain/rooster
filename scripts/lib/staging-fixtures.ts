@@ -187,9 +187,25 @@ export function buildStagingFixtures(passwordHash: string, now = new Date()) {
     { id: seedId('pending-verification'), identifier: 'staging-seed-inert-pending',
       value: 'not-a-valid-verification', expiresAt: future, createdAt: null, updatedAt: null },
   ];
+  const cart: Prisma.CartCreateManyInput[] = [
+    { id: seedId('cart-user'), userId: seedId('user'), ...timestamps },
+    { id: seedId('cart-empty'), userId: seedId('admin'), ...timestamps },
+  ];
+  const cartItem: Prisma.CartItemCreateManyInput[] = [
+    { id: seedId('cart-item'), cartId: seedId('cart-user'), lineItem: 'Staging Silks',
+      lineItemId: seedId('schedule-0'), quantity: 1, price: 125.50, ...timestamps },
+  ];
+  const openPractice: Prisma.OpenPracticeCreateManyInput[] = [
+    { id: seedId('practice-once'), name: 'Staging One-Time Practice', description: null,
+      startDate: day(1), startTime: '10:00', endTime: '11:00', repeatType: 'ONCE',
+      repeatUntil: null, ...timestamps },
+    { id: seedId('practice-weekly'), name: 'Staging Weekly Practice', description: 'Synthetic practice.',
+      startDate: day(2), startTime: '18:00', endTime: '19:00', repeatType: 'WEEKLY',
+      repeatUntil: day(30), ...timestamps },
+  ];
   return { user, contactAddress, emergencyContact, classTeacherProfile, location, term,
     class: classes, classTermDetails, classInstance, rosterItem, termSignUp, termTeacher,
-    equipment, equipmentSignup, account, session, verification };
+    equipment, equipmentSignup, account, session, verification, cart, cartItem, openPractice };
 }
 
 export type StagingFixtures = ReturnType<typeof buildStagingFixtures>;

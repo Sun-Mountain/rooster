@@ -66,6 +66,9 @@ function tables(tx: Prisma.TransactionClient, data: StagingFixtures) {
     { name: 'account', rows: data.account, clear: () => tx.account.deleteMany(), create: () => tx.account.createMany({ data: data.account }), count: () => tx.account.count() },
     { name: 'session', rows: data.session, clear: () => tx.session.deleteMany(), create: () => tx.session.createMany({ data: data.session }), count: () => tx.session.count() },
     { name: 'verification', rows: data.verification, clear: () => tx.verification.deleteMany(), create: () => tx.verification.createMany({ data: data.verification }), count: () => tx.verification.count() },
+    { name: 'cart', rows: data.cart, clear: () => tx.cart.deleteMany(), create: () => tx.cart.createMany({ data: data.cart }), count: () => tx.cart.count() },
+    { name: 'cartItem', rows: data.cartItem, clear: () => tx.cartItem.deleteMany(), create: () => tx.cartItem.createMany({ data: data.cartItem }), count: () => tx.cartItem.count() },
+    { name: 'openPractice', rows: data.openPractice, clear: () => tx.openPractice.deleteMany(), create: () => tx.openPractice.createMany({ data: data.openPractice }), count: () => tx.openPractice.count() },
   ];
 }
 

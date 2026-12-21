@@ -74,8 +74,8 @@ The Rooster Web App provides a full platform for managing classes, student regis
   * ✅ Create and manage user profile (including emergency contacts and pronouns)
   * ✅ Auth via email + password
   * ⏳ Email confirmation + password recovery
-  * ❌ Browse available live classes
-  * ❌ Sign up and pay for classes
+  * ✅ Browse available live classes
+  * ⏳ Sign up and pay for classes
   * ❌ View schedule and enrollment status
 * Admin-Facing
   * ⏳ Admin dashboard with filtering, sorting, pagination
@@ -86,7 +86,6 @@ The Rooster Web App provides a full platform for managing classes, student regis
     * ⏳ User accounts
   * ✅ Mark sessions as live for enrollment
   * ❌ Copy sessions and classes for quick reuse
-  * ❌ Sort sessions by date (ASC/DESC)
   * ❌ Manage payments and enrollment
   * ❌ Send alerts and notifications
   * ⏳ Connect preferred POS system (Stripe/Square/PayPal/Venmo)
@@ -175,7 +174,7 @@ can run production builds. These checks cannot determine whether an unmarked
 database is truly staging: verify the target and use staging-only credentials.
 SSL URL options are supported. No credentials or password hashes are printed.
 
-All 17 current Prisma models receive synthetic records with stable
+All 20 current Prisma models receive synthetic records with stable
 `staging-seed-` IDs. Dates are relative to the seed run (UTC). Deletion, insertion,
 and verification of every model's row count occur in one serializable transaction;
 failure rolls back the wipe. Repeating the command rebuilds the same scenarios,
@@ -195,6 +194,7 @@ Coverage includes:
 - Every weekday, multiple schedules, multi-day arrays, overlapping schedules,
   and midnight/late-night time boundaries.
 - Reserved/unreserved equipment, past/future reservations, multiline/empty notes.
+- Empty/populated carts and one-time/weekly open practices.
 - Better Auth credential accounts, a disabled-provider OAuth placeholder, expired
   sessions, and inert pending/expired verification records. No usable session or
   verification tokens are seeded, and no emails or external API calls are made.

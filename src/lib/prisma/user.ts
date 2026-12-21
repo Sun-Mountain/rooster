@@ -1,6 +1,15 @@
 import db from "@/lib/prisma";
 import { User, Prisma } from "@client";
 
+interface UserWithSelectedFields {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  role: string;
+  pronouns: string | null;
+}
+
 // DELETE
 
 export const deleteUserById = async (id: string): Promise<User> => {
@@ -12,8 +21,17 @@ export const deleteUserById = async (id: string): Promise<User> => {
 // GET
 
 // Get a list of all users
-export const getAllUsers = async (): Promise<User[]> => {
-  return await db.user.findMany();
+export const getAllUsers = async (): Promise<UserWithSelectedFields[]> => {
+  return await db.user.findMany({
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      role: true,
+      pronouns: true
+    },
+  });
 };
 
 // Get user by a specified user id

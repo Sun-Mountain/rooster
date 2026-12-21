@@ -99,6 +99,7 @@ test('every schema model and scalar field has fixtures; IDs and unique fields do
     fixtures.user.map((row) => row.email), fixtures.session.map((row) => row.token),
     fixtures.contactAddress.map((row) => row.userId), fixtures.emergencyContact.map((row) => row.userId),
     fixtures.classTeacherProfile.map((row) => row.userId),
+    fixtures.cart.map((row) => row.userId), fixtures.cartItem.map((row) => row.cartId),
   ]) assert.equal(new Set(values).size, values.length);
 });
 
@@ -116,6 +117,11 @@ test('all FK and unenforced legacy links point to real fixtures', () => {
     if (row.locationId) exists(fixtures.location, row.locationId);
   }
   for (const row of fixtures.classInstance) exists(fixtures.classTermDetails, row.classTermDetailsId);
+  for (const row of fixtures.cart) exists(fixtures.user, row.userId);
+  for (const row of fixtures.cartItem) {
+    exists(fixtures.cart, row.cartId);
+    exists(fixtures.classInstance, row.lineItemId);
+  }
   for (const row of fixtures.rosterItem) {
     exists(fixtures.classTermDetails, row.classTermRosterId);
     const offering = fixtures.classTermDetails.find((item) => item.id === row.classTermRosterId)!;
@@ -141,6 +147,7 @@ test('all FK and unenforced legacy links point to real fixtures', () => {
 test('covers all enums, pagination, missing/null/empty/Unicode/long values and profile states', () => {
   assert.deepEqual(new Set(fixtures.user.map((row) => row.role)), new Set(['USER', 'ADMIN', 'SUPER']));
   assert.deepEqual(new Set(fixtures.term.map((row) => row.status ?? 'DRAFT')), new Set(['DRAFT', 'LIVE', 'ENDED']));
+  assert.deepEqual(new Set(fixtures.openPractice.map((row) => row.repeatType)), new Set(['ONCE', 'WEEKLY']));
   assert.ok(fixtures.user.length > 25);
   assert.ok(fixtures.user.some((row) => !row.emailVerified));
   assert.ok(fixtures.user.some((row) => /[^\x00-\x7F]/.test(row.name)));

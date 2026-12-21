@@ -20,6 +20,38 @@ enum TermStatus {
   DRAFT
 }
 
+enum OpenPracticeRepeatType {
+  ONCE
+  WEEKLY
+}
+
+model CartItem {
+  id          String   @id @default(cuid())
+  cartId      String
+  lineItem    String
+  lineItemId  String
+  quantity    Int
+  price       Float
+  cart        Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([cartId])
+  @@map("cart_items")
+}
+
+model Cart {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId])
+  @@map("cart")
+}
+
 model Class {
   id               String             @id @default(cuid())
   name             String
@@ -89,6 +121,22 @@ model Location {
   classes     ClassTermDetails[]
 
   @@map("location")
+}
+
+model OpenPractice {
+  id          String                 @id @default(cuid())
+  name        String
+  description String?
+  startDate   String
+  startTime   String
+  endTime     String
+  repeatType  OpenPracticeRepeatType @default(ONCE)
+  repeatUntil String?
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@index([startDate])
+  @@map("open_practice")
 }
 
 model RosterItem {
@@ -168,6 +216,7 @@ model User {
   otherPronouns   String?
   image           String?
   teacherProfile  ClassTeacherProfile?
+  cart            Cart?
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt
   sessions        Session[]

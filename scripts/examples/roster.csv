@@ -1,0 +1,2 @@
+email,firstName,lastName,pronouns,phone,street1,street2,city,state,zip,country,secondaryEmail,preferredContact,emergencyName,emergencyRelationship,emergencyPhone
+student@example.com,Alex,River,they/them,555-0100,123 Example Street,,Example Town,MA,01001,USA,,email,Sam River,Sibling,555-0101
